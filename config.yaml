@@ -1,0 +1,56 @@
+llm:
+  default_model: "k2_test" # 指定你想用的模型
+  # is_reasoning: false
+
+database:
+  db_file: "telegram_scam_data.db"
+
+proxy:
+  proxy_type: "socks5"
+  addr: "127.0.0.1"
+  port: 7891
+
+monitoring:
+  keywords:
+    - "招聘"
+    - "兼职"
+    - "日结"
+    - "招人"
+    - "搞钱"
+  # 冷却时间（小时）：如果以前私聊过这个人，多少小时内不再打扰他
+  cooldown_hours: 24 
+  # 忽略的群组ID（可选，防止在某些群捣乱）
+  ignore_chat_ids: []
+
+# 账户配置，通过 persona_key 关联到 personas.py 中的人设
+accounts:
+  - phone: "+8801626318265"
+    api_id: 36723144
+    api_hash: "c9b954e56247f14cf0b137cd4501a928"
+    persona_key: "brushing_mom" # 对应王秀英
+
+#   - phone: "+12345678901"
+#     api_id: 7654321
+#     api_hash: "your_api_hash_string_2"
+#     persona_key: "investment_manager" # 对应李建国
+
+#   - phone: "+12345678902"
+#     api_id: 1111111
+#     api_hash: "your_api_hash_string_3"
+#     persona_key: "crypto_gambler" # 对应赵磊
+
+# proactive_tasks:
+#   - task_name: "宝妈兼职群钓鱼"
+#     persona_key: "brushing_mom"  # 指定哪个角色去执行
+#     chat_ids: [-1001234567890, -1009876543210] # 指定要去哪些群 (替换成真实ID)
+#     min_interval_hours: 8  # 最小间隔时间（小时）
+#     max_interval_hours: 12 # 最大间隔时间（小时）
+
+#   - task_name: "程序员币圈钓鱼"
+#     persona_key: "crypto_programmer"
+#     chat_ids: [-1001122334455]
+#     min_interval_hours: 6
+#     max_interval_hours: 10
+
+commander:
+  user_id: 5440531985
